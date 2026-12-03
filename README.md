@@ -1,6 +1,8 @@
-# BEEF
+# Otterwink
 
-**A cut above the rest.** BEEF is a free, ads-supported gay male social app for
+[otterwink.com](https://otterwink.com) is the public coming-soon site. The repository name is retained for existing links and integrations.
+
+**A cut above the rest.** Otterwink is a gay male social app in development for
 friends, dates, and hookups — campy, stylish, and privacy-first by design.
 
 This is a monorepo holding both codebases plus the database schema:
