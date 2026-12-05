@@ -31,8 +31,11 @@ export async function migrateNative(directory = join(import.meta.dir, 'migration
     } catch (error) {
       try { await connection.unsafe('ROLLBACK'); } catch { /* connection shutdown below */ }
       const safe = new Error('Closed-test migration failed');
-      const code = (error as { code?: unknown })?.code;
-      if (typeof code === 'string' && /^[0-9A-Z]{5}$/.test(code)) Object.assign(safe, { code });
+      const dbError = error as { code?: unknown; errno?: unknown } | null;
+      const state = [dbError?.errno, dbError?.code].find(
+        (candidate): candidate is string => typeof candidate === 'string' && /^[0-9A-Z]{5}$/.test(candidate),
+      );
+      if (state) Object.assign(safe, { code: state });
       throw safe;
     } finally { connection.release(); }
   } finally { await pool.close({ timeout: 1 }); }
