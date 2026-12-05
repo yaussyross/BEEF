@@ -1,0 +1,7 @@
+# Database only. No web service, deployment, or public database access.
+databases:
+  - name: otterwink-synthetic-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+    ipAllowList: []
